@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connect - Social Media</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        Connect
+    </div>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search..."
+        onkeyup="searchPosts()"
+    >
+
+    <div class="nav-buttons">
+
+        <button onclick="toggleDarkMode()">🌙</button>
+
+        <button onclick="showNotification()">🔔</button>
+
+        <div class="profile-small">
+            M
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="container">
+
+
+    <!-- ========== LEFT SIDEBAR ========== -->
+
+    <aside class="sidebar">
+
+        <div class="profile-box">
+
+            <div class="profile-picture">
+                M
+            </div>
+
+            <h3>Mehedi Hasan</h3>
+
+            <p>@mehedi</p>
+
+        </div>
+
+
+        <div class="menu">
+
+            <button onclick="scrollToSection('home')">
+                🏠 Home
+            </button>
+
+            <button onclick="scrollToSection('profile')">
+                👤 Profile
+            </button>
+
+            <button>
+                👥 Friends
+            </button>
+
+            <button>
+                💬 Messages
+            </button>
+
+            <button>
+                🔖 Saved
+            </button>
+
+            <button>
+                ⚙️ Settings
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ========== FEED ========== -->
+
+    <section class="feed" id="home">
+
+
+        <!-- CREATE POST -->
+
+        <div class="create-post">
+
+            <div class="create-top">
+
+                <div class="profile-picture small">
+                    M
+                </div>
+
+                <textarea
+                    id="postText"
+                    placeholder="What's on your mind?"
+                ></textarea>
+
+            </div>
+
+            <div class="create-bottom">
+
+                <button>
+                    📷 Photo
+                </button>
+
+                <button>
+                    🎥 Video
+                </button>
+
+                <button>
+                    😊 Feeling
+                </button>
+
+                <button
+                    class="post-button"
+                    onclick="createPost()"
+                >
+                    Post
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- POSTS -->
+
+        <div id="posts">
+
+
+            <!-- POST 1 -->
+
+            <article class="post">
+
+                <div class="post-header">
+
+                    <div class="profile-picture small">
+                        M
+                    </div>
+
+                    <div>
+
+                        <h3>Mehedi Hasan</h3>
+
+                        <p>2 hours ago</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="post-content">
+
+                    <p>
+                        Hello everyone! 👋
+                        I am learning Web Development.
+                        My goal is to become a professional Web Developer.
+                    </p>
+
+                </div>
+
+
+                <div class="post-stats">
+
+                    <span id="like-count-1">
+                        👍 0 Likes
+                    </span>
+
+                    <span>
+                        💬 0 Comments
+                    </span>
+
+                </div>
+
+
+                <div class="post-actions">
+
+                    <button onclick="likePost(1)">
+                        👍 Like
+                    </button>
+
+                    <button onclick="focusComment(1)">
+                        💬 Comment
+                    </button>
+
+                    <button onclick="sharePost()">
+                        ↗ Share
+                    </button>
+
+                </div>
+
+
+                <div class="comment-area">
+
+                    <input
+                        id="comment-1"
+                        type="text"
+                        placeholder="Write a comment..."
+                    >
+
+                    <button onclick="addComment(1)">
+                        Send
+                    </button>
+
+                </div>
+
+
+                <div id="comments-1"></div>
+
+            </article>
+
+
+            <!-- POST 2 -->
+
+            <article class="post">
+
+                <div class="post-header">
+
+                    <div class="profile-picture small">
+                        A
+                    </div>
+
+                    <div>
+
+                        <h3>Alex Johnson</h3>
+
+                        <p>5 hours ago</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="post-content">
+
+                    <p>
+                        Learning something new every day 🚀
+                    </p>
+
+                </div>
+
+
+                <div class="post-stats">
+
+                    <span id="like-count-2">
+                        👍 0 Likes
+                    </span>
+
+                    <span>
+                        💬 0 Comments
+                    </span>
+
+                </div>
+
+
+                <div class="post-actions">
+
+                    <button onclick="likePost(2)">
+                        👍 Like
+                    </button>
+
+                    <button onclick="focusComment(2)">
+                        💬 Comment
+                    </button>
+
+                    <button onclick="sharePost()">
+                        ↗ Share
+                    </button>
+
+                </div>
+
+
+                <div class="comment-area">
+
+                    <input
+                        id="comment-2"
+                        type="text"
+                        placeholder="Write a comment..."
+                    >
+
+                    <button onclick="addComment(2)">
+                        Send
+                    </button>
+
+                </div>
+
+
+                <div id="comments-2"></div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========== RIGHT SIDEBAR ========== -->
+
+    <aside class="right-sidebar">
+
+        <div class="card">
+
+            <h3>People You May Know</h3>
+
+            <div class="friend">
+
+                <div class="profile-picture small">
+                    R
+                </div>
+
+                <div>
+                    <strong>Rahim</strong>
+                    <p>2 mutual friends</p>
+                </div>
+
+                <button onclick="addFriend(this)">
+                    Add
+                </button>
+
+            </div>
+
+
+            <div class="friend">
+
+                <div class="profile-picture small">
+                    S
+                </div>
+
+                <div>
+                    <strong>Sarah</strong>
+                    <p>5 mutual friends</p>
+                </div>
+
+                <button onclick="addFriend(this)">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Trending</h3>
+
+            <p>#WebDevelopment</p>
+            <p>#JavaScript</p>
+            <p>#Programming</p>
+            <p>#Technology</p>
+
+        </div>
+
+    </aside>
+
+</main>
+
+
+<!-- ================= PROFILE SECTION ================= -->
+
+<section id="profile" class="profile-section">
+
+    <h2>My Profile</h2>
+
+    <div class="profile-large">
+
+        <div class="profile-picture huge">
+            M
+        </div>
+
+        <h2>Mehedi Hasan</h2>
+
+        <p>@mehedi</p>
+
+        <p>
+            Computer Science Student |
+            Future Web Developer
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 Connect Social Media
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
